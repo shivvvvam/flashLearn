@@ -1,0 +1,158 @@
+.about-page {
+  text-align: center;
+  padding: 2rem;
+  font-family: 'Inter', 'Poppins', Arial, sans-serif;
+  background: linear-gradient(135deg, #e3f0ff 0%, #ede7f6 100%);
+  color: #222;
+}
+
+/* 🌟 HERO SECTION */
+.hero {
+  padding: 4rem 2rem 3rem 2rem;
+  background: linear-gradient(90deg,#7c4dff 0%,#2196f3 100%);
+  color: #fff;
+  border-radius: 0 0 32px 32px;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 12px 32px rgba(33,150,243,0.13);
+  transition: transform 0.4s, box-shadow 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.hero:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 48px rgba(33,150,243,0.18);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.2), transparent 70%);
+  animation: pulseGlow 6s infinite ease-in-out;
+  z-index: 0;
+}
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+@keyframes pulseGlow {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+}
+
+/* 💎 FEATURE CARDS */
+.features .feature-cards {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.card {
+  background: linear-gradient(135deg, #fff 80%, #e3f0ff 100%);
+  padding: 2.2rem 1.5rem;
+  border-radius: 18px;
+  min-width: 180px;
+  max-width: 240px;
+  transition: transform 0.3s, box-shadow 0.3s, border 0.3s;
+  box-shadow: 0 4px 18px rgba(33,150,243,0.10);
+  border: 2.5px solid #e3f0ff;
+}
+.card:hover {
+  transform: scale(1.08) rotate(-2deg);
+  box-shadow: 0 16px 40px rgba(124,77,255,0.18);
+  border: 2.5px solid #7c4dff;
+}
+.card i {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: #7c4dff;
+}
+.card h3 {
+  color: #2196f3;
+  margin: 0;
+}
+
+/* 📊 STATS SECTION */
+.stats {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  margin: 3rem 0 2rem 0;
+  flex-wrap: wrap;
+}
+.stat {
+  background: #fff;
+  padding: 1.5rem 2.5rem;
+  border-radius: 16px;
+  min-width: 160px;
+  box-shadow: 0 2px 12px rgba(33,150,243,0.08);
+}
+.stat h3 {
+  font-size: 2rem;
+  margin: 0;
+  color: #7c4dff;
+}
+.stat p {
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: #2196f3;
+}
+
+/* 🧑‍🤝‍🧑 TEAM FORM */
+.team form {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+.team input {
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1.5px solid #7c4dff;
+  font-size: 1rem;
+  min-width: 140px;
+}
+.team button {
+  padding: 10px 24px;
+  background: linear-gradient(90deg,#7c4dff,#2196f3);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 1rem;
+  box-shadow: 0 2px 8px rgba(124,77,255,0.10);
+  transition: background 0.3s, color 0.3s;
+}
+.team button:hover {
+  background: linear-gradient(90deg,#2196f3,#7c4dff);
+}
+
+/* 🚀 CTA SECTION */
+.cta {
+  margin-top: 3rem;
+  background: rgba(255,255,255,0.18);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgba(33,150,243,0.13);
+}
+.cta button {
+  padding: 14px 38px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(90deg,#7c4dff,#2196f3);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
+  box-shadow: 0 2px 8px rgba(124,77,255,0.10);
+  cursor: pointer;
+  transition: transform 0.3s, background 0.3s;
+}
+.cta button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(90deg,#2196f3,#7c4dff);
+}

@@ -1,0 +1,106 @@
+/* Container with perspective and hover lift */
+.flashcard-container {
+  width: 300px;
+  height: 200px;
+  perspective: 1500px;
+  cursor: pointer;
+  margin: 1.5rem;
+  user-select: none;
+  border-radius: 20px;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  background-color: transparent;
+}
+
+.flashcard-container:hover {
+  transform: translateY(-10px) rotateZ(-1deg);
+  box-shadow: 0 25px 50px rgba(154, 116, 236, 0.3);
+}
+
+/* Flashcard core with 3D flip */
+.flashcard {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  border-radius: 20px;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  background-color: #326592;
+  box-shadow: inset 0 0 40px rgba(0, 135, 255, 0.1);
+}
+
+.flashcard.flipped {
+  transform: rotateY(180deg) scale(1.02);
+}
+
+/* Front and back faces */
+.flashcard-front,
+.flashcard-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 2rem;
+  box-sizing: border-box;
+  border-radius: 20px;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Front face styling */
+.flashcard-front {
+  background: radial-gradient(circle at top left, #ffffff 0%, transparent 70%),
+              linear-gradient(135deg, #bcbc6e, #a86abe);
+  border: 2px solid #1b596a;
+  color: #101010;
+}
+
+/* Back face styling */
+.flashcard-back {
+  background: radial-gradient(circle at bottom right, #ffffff 0%, transparent 70%),
+              linear-gradient(135deg, #795943dd, #6f8b93);
+  color: #5b0685;
+  transform: rotateY(180deg);
+  border: 2px solid #56779f;
+  box-shadow: inset 0 0 20px rgba(62, 53, 95, 0.4);
+}
+
+/* Text content */
+.flashcard-front h3,
+.flashcard-back p {
+  margin: 0;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  user-select: text;
+}
+
+/* Learned button */
+.learned-btn {
+  margin-top: 1rem;
+  padding: 0.6rem 1.4rem;
+  font-weight: 700;
+  border: 2px solid white;
+  border-radius: 9999px;
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.learned-btn:hover {
+  background-color: white;
+  color: #837bac;
+  border-color: #6d4c76;
+  transform: scale(1.05);
+}
+
+.learned-btn:focus {
+  outline: none;
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.85);
+}
